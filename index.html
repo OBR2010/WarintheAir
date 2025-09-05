@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌤️ War in the Air – WWI Aviation Deep Dive</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- jsMind for Mind Map -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsmind@0.4.6/style/jsmind.css" />
+    <script src="https://cdn.jsdelivr.net/npm/jsmind@0.4.6/js/jsmind.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsmind@0.4.6/js/jsmind.draggable.js"></script>
+    <!-- AOS for scroll animations -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <style>
+        /* Dark mode variables */
+        
+         :root {
+            --bg-primary: #0f111b;
+            --bg-secondary: #1a1f2e;
+            --accent: #50a5e0;
+            --text-light: #e0e6f1;
+            --text-muted: #888f9b;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-light);
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        a {
+            color: var(--accent);
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Sticky navbar with dropdown */
+        
+        .navbar {
+            background: var(--bg-secondary);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .nav-container {
+            max-width: 6xl;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            display: block;
+        }
+        
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+        }
+        
+        .dropdown li {
+            white-space: nowrap;
+        }
+        
+        .nav-item:hover .dropdown {
+            display: block;
+        }
+        /* Hero banner */
+        
+        .hero {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+        
+        .hero-overlay {
+            position: relative;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .hero-cta {
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .hero-cta:hover {
+            background: #3e85b8;
+        }
+        /* Section spacing */
+        
+        section {
+            padding: 4rem 1rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        /* Mind map */
+        
+        #mindmap {
+            width: 100%;
+            height: 600px;
+            background: var(--bg-secondary);
+            border: 3px solid var(--accent);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            margin: auto;
+        }
+        /* Responsive table */
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th,
+        td {
+            padding: 0.75rem;
+            border: 1px solid var(--accent);
+            text-align: left;
+        }
+        
+        th {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        /* Cards */
+        
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+            padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        /* Timeline */
+        
+        .timeline {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .timeline-event {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-event::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 2px solid var(--bg-primary);
+        }
+        
+        .timeline-event h4 {
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+        /* Glossary search */
+        
+        #glossary-search {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            background: var(--bg-secondary);
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        /* Media Gallery */
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+        
+        .media-item img,
+        .media-item iframe {
+            width: 100%;
+            border-radius: 4px;
+        }
+        /* Quiz */
+        
+        .quiz-container {
+            max-width: 3xl;
+            margin: auto;
+        }
+        
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+        
+        .quiz-options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .quiz-button {
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        /* Footer */
+        
+        footer {
+            background: var(--bg-secondary);
+            padding: 2rem 1rem;
+        }
+        
+        .social-links a {
+            margin: 0 0.5rem;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">War in the Air</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#hero" class="nav-link">Home</a></li>
+                <li class="nav-item">
+                    <a href="#mindmap" class="nav-link">Mind Map</a>
+                    <ul class="dropdown">
+                        <li><a href="#mindmap" class="nav-link">View Map</a></li>
+                        <li><a href="#technology" class="nav-link">Technologies</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#details" class="nav-link">Details</a></li>
+                <li class="nav-item"><a href="#timeline" class="nav-link">Timeline</a></li>
+                <li class="nav-item"><a href="#tech-specs" class="nav-link">Tech Specs</a></li>
+                <li class="nav-item"><a href="#aces" class="nav-link">Aces Profiles</a></li>
+                <li class="nav-item"><a href="#cases" class="nav-link">Battle Case Studies</a></li>
+                <li class="nav-item"><a href="#gallery" class="nav-link">Media Gallery</a></li>
+                <li class="nav-item"><a href="#quiz" class="nav-link">Quiz</a></li>
+                <li class="nav-item"><a href="#bibliography" class="nav-link">Bibliography</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section id="hero" class="hero" data-aos="fade-up">
+        <video src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4" autoplay muted loop></video>
+        <div class="hero-overlay">
+            <h1 class="hero-title">Discover WWI Aviation’s Pioneers & Technology</h1>
+            <p class="mb-6">Interactive deep dive into fighters, bombers, aces, and the sky’s first battles.</p>
+            <a href="#mindmap" class="hero-cta">Explore the Mind Map</a>
+        </div>
+    </section>
+
+    <!-- Mind Map Section -->
+    <section id="mindmap" data-aos="zoom-in">
+        <h2 class="section-title">Interactive Mind Map</h2>
+        <div id="mindmap"></div>
+    </section>
+
+    <!-- Brief Details Section -->
+    <section id="details">
+        <h2 class="section-title">Overview & Categories</h2>
+        <p class="max-w-4xl mx-auto text-center text-text-muted">Explore technologies, tactics, pros & cons, impact, aces, training, comms, synchronization gear, engine types—all in one interactive map.</p>
+    </section>
+
+    <!-- Tech Specs -->
+    <section id="tech-specs" data-aos="fade-right">
+        <h2 class="section-title">Major Aircraft Specifications</h2>
+        <div class="table-container max-w-4xl mx-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aircraft</th>
+                        <th>Engine</th>
+                        <th>Max Speed (mph)</th>
+                        <th>Service Ceiling (ft)</th>
+                        <th>Armament</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sopwith Camel</td>
+                        <td>Clerget 9B, 130 hp</td>
+                        <td>115</td>
+                        <td>19,000</td>
+                        <td>2 × .303 Vickers MG</td>
+                    </tr>
+                    <tr>
+                        <td>Fokker Dr.I</td>
+                        <td>Oberursel UR.II, 110 hp</td>
+                        <td>103</td>
+                        <td>19,685</td>
+                        <td>2 × 7.92 mm LMG 08/15</td>
+                    </tr>
+                    <tr>
+                        <td>Handley Page O/400</td>
+                        <td>2 × Rolls-Royce Eagle VIII</td>
+                        <td>97</td>
+                        <td>16,400</td>
+                        <td>3 × Lewis MG, 2 × .303 Vickers MG</td>
+                    </tr>
+                    <tr>
+                        <td>B.E.2</td>
+                        <td>Renault V-8, 70 hp</td>
+                        <td>70</td>
+                        <td>10,000</td>
+                        <td>1 × .303 Lewis MG</td>
+                    </tr>
+                    <tr>
+                        <td>Albatros C.III</td>
+                        <td>Mercedes D.IIIa, 170 hp</td>
+                        <td>103</td>
+                        <td>18,045</td>
+                        <td>1 × .303 Parabellum MG, Lewis MG</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Famous Aces Profiles -->
+    <section id="aces" data-aos="fade-left">
+        <h2 class="section-title">Famous Aces Profiles</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Ace Card Template -->
+            <div class="card" data-aos="flip-left">
+                <img src="https://via.placeholder.com/300x200" alt="Ace Photo" class="rounded mb-4" />
+                <h3 class="text-xl mb-2">Manfred von Richthofen</h3>
+                <p class="text-text-muted mb-2"><em>The Red Baron</em>. Germany’s top ace with 80 victories.</p>
+                <ul class="list-disc list-inside">
+                    <li>Victories: 80</li>
+                    <li>Notable: Western Front engagements</li>
+                </ul>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="100">
+                <img src="https://via.placeholder.com/300x200" alt="Ace Photo" class="rounded mb-4" />
+                <h3 class="text-xl mb-2">Eddie Rickenbacker</h3>
+                <p class="text-text-muted mb-2">America’s leading ace with 26 victories.</p>
+                <ul class="list-disc list-inside">
+                    <li>Victories: 26</li>
+                    <li>Notable: Chateau-Thierry</li>
+                </ul>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="200">
+                <img src="https://via.placeholder.com/300x200" alt="Ace Photo" class="rounded mb-4" />
+                <h3 class="text-xl mb-2">Albert Ball</h3>
+                <p class="text-text-muted mb-2">British hero with 44 victories.</p>
+                <ul class="list-disc list-inside">
+                    <li>Victories: 44</li>
+                    <li>Notable: Battle of Arras</li>
+                </ul>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="300">
+                <img src="https://via.placeholder.com/300x200" alt="Ace Photo" class="rounded mb-4" />
+                <h3 class="text-xl mb-2">René Fonck</h3>
+                <p class="text-text-muted mb-2">Allied top ace with 75 confirmed kills.</p>
+                <ul class="list-disc list-inside">
+                    <li>Victories: 75</li>
+                    <li>Notable: Verdun patrols</li>
+                </ul>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="400">
+                <img src="https://via.placeholder.com/300x200" alt="Ace Photo" class="rounded mb-4" />
+                <h3 class="text-xl mb-2">Ernst Udet</h3>
+                <p class="text-text-muted mb-2">Acrobatics expert, 62 victories.</p>
+                <ul class="list-disc list-inside">
+                    <li>Victories: 62</li>
+                    <li>Notable: Fokker Dr.I operations</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Battle Case Studies -->
+    <section id="cases" data-aos="fade-up">
+        <h2 class="section-title">Battle Case Studies</h2>
+        <div class="max-w-5xl mx-auto space-y-12">
+            <!-- Somme Air Support -->
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <img src="https://via.placeholder.com/500x300" alt="Somme Air Support" class="rounded shadow-lg" />
+                <div>
+                    <h3 class="text-2xl mb-4">Battle of the Somme – Air Support</h3>
+                    <p class="mb-4">First large-scale use of coordinated air-ground operations. Recon aircraft mapped German trenches…</p>
+                    <img src="https://via.placeholder.com/600x200" alt="Infographic" class="rounded shadow-md" />
+                </div>
+            </div>
+            <!-- Zeppelin Raids -->
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl mb-4">Zeppelin Raids over London</h3>
+                    <p class="mb-4">Psychological warfare targeting civilians. Over 50 raids between 1915–1917…</p>
+                    <img src="https://via.placeholder.com/600x200" alt="Raid Map" class="rounded shadow-md" />
+                </div>
+                <img src="https://via.placeholder.com/500x300" alt="Zeppelin Raid" class="rounded shadow-lg" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Gallery -->
+    <section id="gallery" data-aos="fade-right">
+        <h2 class="section-title">Media Gallery</h2>
+        <div class="media-grid max-w-6xl mx-auto">
+            <div class="media-item"><img src="https://via.placeholder.com/400x250" alt="Camel" /></div>
+            <div class="media-item"><img src="https://via.placeholder.com/400x250" alt="Dr1" /></div>
+            <div class="media-item"><iframe src="https://www.youtube.com/embed/abc123" title="WWI Documentary" allowfullscreen></iframe></div>
+            <div class="media-item"><img src="https://via.placeholder.com/400x250" alt="Albatros" /></div>
+            <div class="media-item"><iframe src="https://www.youtube.com/embed/def456" title="Dogfight Footage" allowfullscreen></iframe></div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" data-aos="fade-left">
+        <h2 class="section-title">Test Your WWI Air Knowledge</h2>
+        <div class="quiz-container bg-bg-secondary p-6 rounded max-w-3xl mx-auto">
+            <form id="quizForm">
+                <!-- Questions will be injected by JS -->
+            </form>
+            <button id="submitQuiz" class="quiz-button mt-4">Submit Answers</button>
+            <div id="quizResult" class="mt-4 text-lg font-bold"></div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" data-aos="fade-up">
+        <h2 class="section-title">1914–1918 Timeline</h2>
+        <div class="timeline max-w-4xl mx-auto">
+            <div class="timeline-event">
+                <h4>1914 – First Recon Missions</h4>
+                <p>B.E.2 spots artillery fire.</p>
+            </div>
+            <div class="timeline-event">
+                <h4>1915 – Interrupter Gear</h4>
+                <p>Fokker E.I synchronizes MG fire.</p>
+            </div>
+            <div class="timeline-event">
+                <h4>1916 – Verdun Air Support</h4>
+                <p>Massed fighter escorts.</p>
+            </div>
+            <div class="timeline-event">
+                <h4>1916 – Zeppelin Raids</h4>
+                <p>London first targeted.</p>
+            </div>
+            <div class="timeline-event">
+                <h4>1917 – Strategic Bombing</h4>
+                <p>Handley Page O/400 raids.</p>
+            </div>
+            <div class="timeline-event">
+                <h4>1917 – Allied Air Commands</h4>
+                <p>Central command formed.</p>
+            </div>
+            <div class="timeline-event">
+                <h4>1918 – Sopwith Camel</h4>
+                <p>Mass deployment.</p>
+            </div>
+            <div class="timeline-event">
+                <h4>1918 – Final Offensives</h4>
+                <p>Air-ground synchronization.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Glossary -->
+    <section id="glossary" data-aos="fade-right">
+        <h2 class="section-title">Glossary of Key Terms</h2>
+        <input type="text" id="glossary-search" placeholder="Search terms…" />
+        <ul id="glossary-list" class="max-w-4xl mx-auto space-y-2">
+            <li data-term="Dogfight"><strong>Dogfight:</strong> Close-range aerial combat.</li>
+            <li data-term="Interrupter Gear"><strong>Interrupter Gear:</strong> Synchronizes MG & propeller.</li>
+            <li data-term="Service Ceiling"><strong>Service Ceiling:</strong> Max operational altitude.</li>
+            <li data-term="Reconnaissance"><strong>Reconnaissance:</strong> Intelligence-gathering flights.</li>
+            <li data-term="Synchronization Gear"><strong>Synchronization Gear:</strong> See Interrupter Gear.</li>
+        </ul>
+    </section>
+
+    <!-- Bibliography -->
+    <section id="bibliography" data-aos="fade-up">
+        <h2 class="section-title">Bibliography</h2>
+        <ul class="max-w-4xl mx-auto list-disc list-inside space-y-2 text-text-muted">
+            <li>Kennett, Lee. <em>The First Air War, 1914–1918.</em> Unwin, 1999.</li>
+            <li>Higham, Robin. <em>Air Power: Men, Machines & Ideas.</em> HarperCollins, 2009.</li>
+            <li>O’Connor, Mike. <em>Zeppelins!</em> Aviation Press, 2005.</li>
+            <li>“Air warfare of WWI.” <em>Wikipedia</em>, en.wikipedia.org/wiki/Air_warfare_in_World_War_I</li>
+            <li>“WWI flying aces.” <em>Wikipedia</em>, en.wikipedia.org/wiki/List_of_World_War_I_flying_aces</li>
+        </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer data-aos="fade-up">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="social-links mb-4">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="text-text-muted">&copy; 2025 WWI Aviation Collective</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true
+            });
+
+            // Initialize jsMind
+            var mindData = {
+                meta: {
+                    name: 'war',
+                    author: 'team',
+                    version: '1.0'
+                },
+                format: 'node_tree',
+                data: {
+                    id: 'root',
+                    topic: 'War in the Air',
+                    children: [{
+                        id: 'tech',
+                        topic: 'Technologies',
+                        children: [{
+                            id: 'f1',
+                            topic: 'Fighters'
+                        }, {
+                            id: 'b1',
+                            topic: 'Bombers'
+                        }, {
+                            id: 'r1',
+                            topic: 'Reconnaissance'
+                        }, {
+                            id: 'a1',
+                            topic: 'Airships/Zeppelins'
+                        }]
+                    }, {
+                        id: 'usage',
+                        topic: 'Usage',
+                        children: [{
+                            id: 'dog',
+                            topic: 'Dogfights'
+                        }, {
+                            id: 'strat',
+                            topic: 'Strategic Bombing'
+                        }, {
+                            id: 'spot',
+                            topic: 'Artillery Spotting'
+                        }, {
+                            id: 'recon',
+                            topic: 'Recon Missions'
+                        }]
+                    }, {
+                        id: 'adv',
+                        topic: 'Advantages',
+                        children: [{
+                            id: 'speed',
+                            topic: 'Speed & Agility'
+                        }, {
+                            id: 'intel',
+                            topic: 'Real-Time Intel'
+                        }, {
+                            id: 'psych',
+                            topic: 'Psychological Impact'
+                        }]
+                    }, {
+                        id: 'dis',
+                        topic: 'Disadvantages',
+                        children: [{
+                            id: 'range',
+                            topic: 'Limited Range'
+                        }, {
+                            id: 'mech',
+                            topic: 'Mechanical Failures'
+                        }, {
+                            id: 'vuln',
+                            topic: 'Vulnerability to Ground Fire'
+                        }]
+                    }, {
+                        id: 'impact',
+                        topic: 'Impact',
+                        children: [{
+                            id: 'tact',
+                            topic: 'Shifted Tactics'
+                        }, {
+                            id: 'doc',
+                            topic: 'Air Doctrine'
+                        }, {
+                            id: 'batt',
+                            topic: 'Key Battles Influenced'
+                        }]
+                    }, {
+                        id: 'aces',
+                        topic: 'Famous Aces'
+                    }, {
+                        id: 'train',
+                        topic: 'Training'
+                    }, {
+                        id: 'comm',
+                        topic: 'Communications'
+                    }, {
+                        id: 'sync',
+                        topic: 'Synchronization Gear'
+                    }, {
+                        id: 'eng',
+                        topic: 'Engine Types'
+                    }]
+                }
+            };
+            new jsMind({
+                container: 'mindmap',
+                editable: false,
+                theme: 'primary',
+                layout: {
+                    hspace: 40,
+                    vspace: 20,
+                    pspace: 25
+                }
+            }).show(mindData);
+
+            // Quiz Logic
+            var quizData = [{
+                q: "What plane used interrupter gear first?",
+                options: ["Sopwith Camel", "Fokker E.I", "Handley Page O/400", "B.E.2"],
+                answer: 1
+            }, {
+                q: "Who was the top Allied ace by 1918?",
+                options: ["Richthofen", "Fonck", "Rickenbacker", "Ball"],
+                answer: 1
+            }, {
+                q: "Which max speed is closest to B.E.2?",
+                options: ["115", "70", "103", "97"],
+                answer: 1
+            }, {
+                q: "Zeppelin raids targeted which city first?",
+                options: ["Paris", "London", "Berlin", "Calais"],
+                answer: 1
+            }, {
+                q: "What was a disadvantage of early fighters?",
+                options: ["Real-time intel", "Limited range", "Psychological impact", "High ceiling"],
+                answer: 1
+            }];
+            var form = document.getElementById('quizForm');
+            quizData.forEach(function(item, i) {
+                var div = document.createElement('div');
+                div.className = 'quiz-question';
+                div.innerHTML = "<p>" + (i + 1) + ". " + item.q + "</p>";
+                item.options.forEach(function(opt, j) {
+                    div.innerHTML += '<label><input type="radio" name="q' + i + '" value="' + j + '"/> ' + opt + '</label>';
+                });
+                form.appendChild(div);
+            });
+            document.getElementById('submitQuiz').addEventListener('click', function() {
+                var score = 0;
+                quizData.forEach(function(item, i) {
+                    var val = form['q' + i].value;
+                    if (parseInt(val) === item.answer) score++;
+                });
+                document.getElementById('quizResult').textContent = "You scored " + score + " out of " + quizData.length + ".";
+            });
+
+            // Glossary Search
+            var searchInput = document.getElementById('glossary-search');
+            var listItems = document.querySelectorAll('#glossary-list li');
+            searchInput.addEventListener('input', function() {
+                var term = this.value.toLowerCase();
+                listItems.forEach(function(li) {
+                    var text = li.dataset.term.toLowerCase();
+                    li.style.display = text.includes(term) ? '' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
